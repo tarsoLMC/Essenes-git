@@ -1,4 +1,4 @@
-ESSENES V41
+ESSENES V42
 Pacote completo para Hostinger
 
 1. Faça um backup dos arquivos em public_html.
