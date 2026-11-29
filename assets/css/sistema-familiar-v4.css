@@ -1,0 +1,26 @@
+/* Etapa 05: entrada rapida, detalhes opcionais e mapa responsivo. */
+.essenes-family-page .family-quick-start {display:grid;gap:12px;min-width:0}
+.essenes-family-page .family-quick-start .quick-add {margin:0}
+.essenes-family-page .family-quick-count {color:var(--es-color-primary);font-size:14px;line-height:1.5}
+.essenes-family-page .family-quick-people {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.essenes-family-page .family-quick-people button {display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;background:#f7faf4;border:1px solid var(--es-color-border);border-radius:12px;padding:10px 12px;min-height:48px;min-width:0;color:var(--es-color-primary);overflow-wrap:anywhere}
+.essenes-family-page .family-quick-people small {font-size:12px;color:#53634d}
+.essenes-family-page .family-optional {margin-top:12px;border:1px solid var(--es-color-border);border-radius:12px;padding:0 12px 8px}
+.essenes-family-page .family-optional summary {min-height:44px;padding:13px 0;font-size:14px;font-weight:650;cursor:pointer;color:var(--es-color-primary)}
+.essenes-family-page .family-optional textarea {min-height:100px}
+.essenes-family-page .family-optional .link-btn,.essenes-family-page .quick-actions .link-btn,.essenes-family-page .actions .link-btn {min-height:44px;font-size:13px}
+.essenes-family-page .map-toolbar .btn {min-height:44px;font-size:13px}
+.essenes-family-page .map-wrap {max-width:100%;width:100%;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.essenes-family-page .map-inner {max-width:none}
+@media(max-width:760px){
+ .essenes-family-page .hero {padding:24px 5%}
+ .essenes-family-page .hero h1 {font-size:clamp(34px,9vw,48px);margin:12px 0}
+ .essenes-family-page .hero-foot {margin-top:16px;gap:8px;flex-wrap:wrap}
+ .essenes-family-page .content {min-width:0;padding:22px 5% 32px}
+ .essenes-family-page .mobile-progress {margin-bottom:12px}
+ .essenes-family-page .content h2 {font-size:clamp(27px,7.5vw,34px)}
+ .essenes-family-page .map-wrap {height:clamp(280px,55dvh,480px);min-height:0}
+ .essenes-family-page .actions {gap:8px;margin-top:20px;padding-top:16px}
+ .essenes-family-page .actions .notice {flex:1 1 100%;order:3;text-align:center}
+ .essenes-family-page .actions .btn {flex:1;min-width:0}
+}
