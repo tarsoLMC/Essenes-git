@@ -113,3 +113,21 @@ body.essenes-family-page .btn:focus-visible{outline:2px solid #b18a56;outline-of
  body.essenes-has-mobile-dock .essenes-mobile-dock{background:#f7f8f2}
  body.essenes-has-mobile-dock .essenes-mobile-dock__link[aria-current]{background:#d9e6d7}
 }
+
+/* Etapa 1: dock compacto e espaco inferior compartilhado. */
+@media (max-width:760px) and (orientation:portrait), (max-width:760px) and (min-height:431px) {
+ html{scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+ body.essenes-has-mobile-dock{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ body.essenes-has-mobile-dock .v33-back-top{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ body.essenes-has-mobile-dock nav.essenes-mobile-dock{
+  min-height:62px;padding:5px;gap:8px;border-radius:22px;
+  grid-template-columns:repeat(2,minmax(44px,1fr)) minmax(64px,1.25fr) repeat(2,minmax(44px,1fr));
+  inset:auto max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+ }
+ body.essenes-has-mobile-dock nav.essenes-mobile-dock .essenes-mobile-dock__link{min-height:48px;padding:3px 0;gap:2px;border-radius:14px}
+ body.essenes-has-mobile-dock nav.essenes-mobile-dock .essenes-mobile-dock__icon{width:29px;height:29px;border-radius:10px}
+ body.essenes-has-mobile-dock nav.essenes-mobile-dock .essenes-mobile-dock__label{font-size:10px;line-height:1.2;letter-spacing:0;overflow-wrap:normal;white-space:normal}
+ body.wheel-page.essenes-has-mobile-dock :is(.result-chat,.result-chat-launcher){bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ body.wheel-page.essenes-has-mobile-dock .result-chat{max-height:calc(100dvh - 102px - env(safe-area-inset-bottom,0px))}
+ body.essenes-family-page #toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
