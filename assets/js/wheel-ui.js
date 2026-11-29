@@ -60,13 +60,11 @@
   drawLive();resetZoom('live-wheel');focus($('question-title'));
  }
  function sharePreview(){
-  const text=core.message(scores,$('focus-area').value,$('include-scores').checked);
+  const text=core.message(scores,$('focus-area').value,true);
+  const link=`https://wa.me/5561981738997?text=${encodeURIComponent(text)}`;
   $('message-preview').textContent=text;
-  // Only the opted-in content appears in the external URL. No network call is made here.
-  $('result-whatsapp').href=`https://wa.me/5561981738997?text=${encodeURIComponent(text)}`;
-  // The small invitation always opens a general message, without the scores.
-  const chatText=core.message(scores,'',false);
-  $('chat-whatsapp').href=`https://wa.me/5561981738997?text=${encodeURIComponent(chatText)}`;
+  $('result-whatsapp').href=link;
+  $('chat-whatsapp').href=link;
  }
  function renderCategoryLegend(){
   const legend=$('result-wheel-legend');legend.replaceChildren();
@@ -131,7 +129,7 @@
   clearTimeout(contactTimer);contactShown=true;sharePreview();
   $('contact-chat').hidden=false;$('contact-launcher').hidden=true;
   $('contact-launcher').setAttribute('aria-expanded','true');
-  if(announce)$('contact-announcement').textContent='Um convite do Essenes está disponível: converse com Alexandre no WhatsApp sobre sua roda, se desejar.';
+  if(announce)$('contact-announcement').textContent='Você pode abrir o WhatsApp com suas notas prontas para enviar a Alexandre.';
   else $('contact-close').focus({preventScroll:true});
  }
  function closeContact(restoreFocus=false){
@@ -160,7 +158,7 @@
   if(index===0){view('welcome');focus($('start'));}else{index--;renderQuestion();}
  });
  areas.forEach(area=>{const option=document.createElement('option');option.value=area.id;option.textContent=area.name;$('focus-area').append(option);});
- $('focus-area').addEventListener('change',sharePreview);$('include-scores').addEventListener('change',sharePreview);
+ $('focus-area').addEventListener('change',sharePreview);
  // Enlarged, horizontally pannable reading mode is opt-in on compact screens.
  function resetZoom(target){
   const area=$(target);if(area){area.classList.remove('is-zoomed');area.scrollLeft=0;}
@@ -184,7 +182,7 @@
  $('cancel-restart').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('close',()=>{if(!$('result').hidden){$('restart').focus({preventScroll:true});scheduleContact();}});
  $('confirm-restart').addEventListener('click',()=>{
-  dialog.close();clearTimeout(contactTimer);contactShown=false;scores.fill(null);visited.fill(false);index=0;pending=undefined;editing=false;resultDate='';$('include-scores').checked=false;$('focus-area').value='';$('message-preview').textContent='';$('result-whatsapp').href='https://wa.me/5561981738997';$('result-wheel').replaceChildren();$('score-list').replaceChildren();
+  dialog.close();clearTimeout(contactTimer);contactShown=false;scores.fill(null);visited.fill(false);index=0;pending=undefined;editing=false;resultDate='';$('focus-area').value='';$('message-preview').textContent='';$('result-whatsapp').removeAttribute('href');$('chat-whatsapp').removeAttribute('href');$('result-wheel').replaceChildren();$('score-list').replaceChildren();
   document.querySelectorAll('#result details').forEach(details=>{details.open=false;});renderQuestion();
  });
  // A failed dependency is explained even when a cached HTML page loads an incomplete upload.
