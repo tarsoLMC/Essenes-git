@@ -1,0 +1,24 @@
+/* Etapa 07 - motion budget, sem dependencias externas. */
+body[data-fx-theme="essenes"] .es-intro{transition-duration:.22s}
+body[data-fx-theme="essenes"] .es-intro-name{--es-base:0ms;--es-step:22ms}
+body[data-fx-theme="essenes"] .es-intro-method{--es-base:100ms;--es-step:4ms}
+body[data-fx-theme="essenes"] .es-intro-phrase-main{--es-base:200ms;--es-step:5ms}
+body[data-fx-theme="essenes"] .es-intro-phrase-sub{--es-base:275ms;--es-step:4ms}
+body[data-fx-theme="essenes"] .es-intro .es-letter{animation-duration:.24s}
+body[data-fx-theme="essenes"] .es-intro-rule{animation-delay:.14s;animation-duration:.24s}
+@media (max-width:760px), (pointer:coarse) {
+ body[data-fx-theme="essenes"] .fx-orbit,
+ body[data-fx-theme="essenes"] .fx-reflection{display:none!important;animation:none!important}
+ body[data-fx-theme="essenes"] .fx-tilt{transform:none;transition:none}
+ body[data-fx-theme="essenes"] .fx-header{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+ body[data-fx-theme="essenes"] .entered,
+ body[data-fx-theme="essenes"] .fx-enter{animation-duration:.28s;animation-delay:0ms}
+ body[data-fx-theme="essenes"] :is(.hero-copy,.hero-visual).entered{animation:none}
+ body[data-fx-theme="essenes"] .btn-primary.v33-glow:after{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ body[data-fx-theme="essenes"] :is(.entered,.fx-enter,.hero-sequence,.es-letter,.es-intro-rule){animation:none!important;opacity:1;transform:none}
+ body[data-fx-theme="essenes"] .es-intro{transition:none!important}
+ body[data-fx-theme="essenes"] .btn-primary.v33-glow:after{animation:none!important}
+}

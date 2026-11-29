@@ -1,4 +1,4 @@
-/* Abertura Essenes: abertura nos acessos diretos à home, sem cookies. */
+/* Abertura Essenes: breve em acessos externos, sem cookies ou armazenamento. */
 (() => {
   'use strict';
   const intro = document.getElementById('essenes-intro');
@@ -6,12 +6,16 @@
   const root = document.documentElement;
   const button = intro.querySelector('button');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (location.hash || preference.matches) {
+  const mobile = window.matchMedia('(max-width:760px)');
+  const navigation = window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+  let internal = false;
+  try { internal = Boolean(document.referrer) && new URL(document.referrer).origin === location.origin; } catch (_) {}
+  if (location.hash || preference.matches || document.hidden || internal || navigation === 'reload' || navigation === 'back_forward') {
     root.classList.add('es-intro-arrived');
     return;
   }
   let holdTimer, exitTimer, safetyTimer;
-  let finished = true, closing = false, pendingStart = false;
+  let finished = true, closing = false;
 
   const clearTimers = () => {
     clearTimeout(holdTimer); clearTimeout(exitTimer); clearTimeout(safetyTimer);
@@ -43,7 +47,7 @@
     closing = true;
     if (preference.matches) { finish(); return; }
     root.classList.add('es-intro-leaving', 'es-intro-arrived');
-    exitTimer = setTimeout(finish, 360);
+    exitTimer = setTimeout(finish, 220);
   };
   const onKey = event => {
     if (event.key === 'Escape') { event.preventDefault(); close(); }
@@ -55,28 +59,23 @@
     }
   };
   const start = () => {
-    if (document.hidden) { pendingStart = true; return; }
-    pendingStart = false;
+    if (document.hidden) return;
     clearTimers();
     intro.hidden = true;
     root.classList.remove('es-intro-open', 'es-intro-leaving', 'es-intro-arrived');
     intro.classList.toggle('es-intro-static', preference.matches);
-    // Recalcula a tela oculta para reiniciar as letras ao voltar pelo navegador.
-    void intro.offsetWidth;
     finished = false; closing = false;
-    safetyTimer = setTimeout(finish, 2700);
-    holdTimer = setTimeout(close, preference.matches ? 900 : 1850);
+    safetyTimer = setTimeout(finish, 1500);
+    holdTimer = setTimeout(close, mobile.matches ? 700 : 1000);
     root.classList.add('es-intro-open');
     intro.hidden = false;
     intro.focus({preventScroll:true});
     document.addEventListener('keydown', onKey);
   };
   button.addEventListener('click', close);
-  window.addEventListener('pageshow', event => { if (event.persisted && !location.hash && !preference.matches) start(); });
-  window.addEventListener('pagehide', () => { pendingStart = false; finish(false); });
+  window.addEventListener('pagehide', () => finish(false));
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && !finished) { pendingStart = true; finish(false); }
-    else if (!document.hidden && pendingStart) start();
+    if (document.hidden && !finished) finish(false);
   });
   const onPreference = () => {
     intro.classList.toggle('es-intro-static', preference.matches);
