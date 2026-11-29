@@ -28,7 +28,7 @@
       }
     }
   }, {rootMargin: '-15% 0px -60% 0px'});
-  for (const section of document.querySelectorAll('.eh-hero, #alexandre, #sessao, #reconhecer, #depoimentos, #servicos, #duvidas, #conversar')) {
+  for (const section of document.querySelectorAll('.eh-hero, #alexandre, #sessao, #reconhecer, #depoimentos, section#servicos, #duvidas, #conversar')) {
     observer.observe(section);
   }
 })();

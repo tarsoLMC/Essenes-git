@@ -38,9 +38,9 @@ body.es-home.es-v36.es-home-reference {
 .es-home-reference .eh-button--outline { color: var(--eh-paper); border-color: #9cae9d; background: #ffffff05; }
 .es-home-reference .eh-button--outline:hover { background: #ffffff15; border-color: var(--eh-gold); }
 .es-home-reference .eh-home a:focus-visible, .es-home-reference .eh-home button:focus-visible, .es-home-reference .eh-home summary:focus-visible { outline: 3px solid #a5762c; outline-offset: 5px; }
-.es-home-reference :is(.eh-hero, .eh-process, .eh-offer-card, .eh-final) .eh-button--primary { color: var(--eh-deep); background: var(--eh-gold); border-color: var(--eh-gold); box-shadow: 0 8px 28px #00000012; }
-.es-home-reference :is(.eh-hero, .eh-process, .eh-offer-card, .eh-final) .eh-button--primary:hover { background: #ead8ad; border-color: #ead8ad; }
-.es-home-reference :is(.eh-hero, .eh-process, .eh-offer-card, .eh-final) a:focus-visible { outline-color: #f0d9a8; }
+.es-home-reference :is(.eh-hero, .eh-offer-card, .eh-final) .eh-button--primary { color: var(--eh-deep); background: var(--eh-gold); border-color: var(--eh-gold); box-shadow: 0 8px 28px #00000012; }
+.es-home-reference :is(.eh-hero, .eh-offer-card, .eh-final) .eh-button--primary:hover { background: #ead8ad; border-color: #ead8ad; }
+.es-home-reference :is(.eh-hero, .eh-offer-card, .eh-final) a:focus-visible { outline-color: #f0d9a8; }
 
 /* Opening: text and portrait, followed by three factual highlights. */
 .es-home-reference .eh-hero { position: relative; overflow: hidden; color: var(--eh-paper); background: var(--eh-deep); isolation: isolate; }
@@ -112,30 +112,44 @@ body.es-home.es-v36.es-home-reference {
 .es-home-reference .eh-credentials li .eh-icon { margin-top: 4px; color: var(--eh-gold-ink); }
 .es-home-reference .eh-credentials strong { display: block; color: var(--eh-forest); font-size: .875rem; }
 
-/* Services await the therapist's confirmation; placeholders are explicit. */
-.es-home-reference .eh-process { background: var(--eh-forest); color: var(--eh-paper); }
-.es-home-reference .eh-process p, .es-home-reference .eh-offer-card p { color: #dce5d8; }
-.es-home-reference .eh-process h2 em { color: var(--eh-gold); }
-.es-home-reference .eh-first-contact { margin-top: 32px; padding: 26px; border: 1px solid #dbc18866; border-radius: 20px; background: #ffffff08; }
-.es-home-reference .eh-first-contact .eh-eyebrow { margin-bottom: 12px; font-size: .75rem; }
-.es-home-reference .eh-first-contact h3 { margin-bottom: 12px; }
-.es-home-reference .eh-first-contact p { font-size: .9375rem; }
-.es-home-reference .eh-first-contact .eh-button { margin-top: 24px; }
-.es-home-reference .eh-home .eh-timeline { padding-left: 30px; border-left: 1px solid #dbc18870; }
-.es-home-reference .eh-timeline li { position: relative; padding-block: 12px; }
-.es-home-reference .eh-timeline li::before { content: ''; position: absolute; top: 49px; left: -36px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--eh-gold); background: var(--eh-forest); box-shadow: 0 0 0 6px var(--eh-forest); }
-.es-home-reference .eh-timeline li > div { padding: 28px; border: 1px solid #ffffff1f; border-radius: 20px; background: #ffffff07; }
-.es-home-reference .eh-timeline p { margin-top: 10px; color: var(--eh-gold); font-size: 1rem; }
-.es-home-reference .eh-offer { background: #f0f3eb; }
-.es-home-reference .eh-home .eh-service-facts { display: grid; gap: 24px; margin-top: 32px; }
-.es-home-reference .eh-service-facts li { display: flex; align-items: flex-start; gap: 16px; font-size: .9375rem; color: var(--eh-muted); }
-.es-home-reference .eh-service-facts .eh-icon { margin-top: 3px; color: var(--eh-forest); }
+/* Public excerpts retain their original author and context. Stars form an ornament. */
+.es-home-reference .eh-stories { background: var(--eh-cream); }
+.es-home-reference .eh-stories-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.es-home-reference .eh-story-card { display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid var(--eh-border); border-radius: 20px; background: var(--eh-paper); box-shadow: 0 14px 32px #173e3106; }
+.es-home-reference .eh-story-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.es-home-reference .eh-story-topic { max-width: 140px; color: var(--eh-gold-ink); font: 700 .8125rem/1.55 var(--eh-sans); letter-spacing: .07em; text-transform: uppercase; }
+.es-home-reference .eh-story-constellation { flex: 0 0 auto; width: 106px; height: 48px; color: #9d742f; }
+.es-home-reference .eh-story-orbit { fill: none; stroke: currentColor; stroke-width: .8; opacity: .35; }
+.es-home-reference .eh-story-star { fill: currentColor; }
+.es-home-reference .eh-story-card blockquote { margin: 0 0 28px; padding: 0; border: 0; color: #425346; font: 400 1.0625rem/1.8 var(--eh-sans); }
+.es-home-reference .eh-story-source { margin-top: auto; padding-top: 22px; border-top: 1px solid #e5e9df; }
+.es-home-reference .eh-home .eh-story-source h3 { margin: 0 0 8px; font: 600 1.5rem/1.2 var(--eh-serif); }
+.es-home-reference .eh-home .eh-story-source p { margin: 0; color: var(--eh-muted); font: 400 .875rem/1.65 var(--eh-sans); }
+.es-home-reference .eh-story-source a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; color: var(--eh-forest); font: 700 .875rem/1.5 var(--eh-sans); text-decoration: underline; text-underline-offset: 4px; }
+.es-home-reference .eh-story-source a:hover { color: var(--eh-gold-ink); }
+.es-home-reference .eh-offer { background: var(--eh-paper); }
+.es-home-reference .eh-offer .eh-split { gap: 56px; }
+.es-home-reference .eh-offer [id] { scroll-margin-top: 16px; }
+.es-home-reference .eh-offer h2 { text-wrap: balance; }
+.es-home-reference .eh-home .eh-service-facts { display: grid; gap: 12px; margin-top: 30px; }
+.es-home-reference .eh-service-facts li { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid #ebece2; border-radius: 14px; background: var(--eh-cream); font-size: .9375rem; line-height: 1.65; color: var(--eh-muted); }
+.es-home-reference .eh-service-facts li > span:last-child { min-width: 0; }
+.es-home-reference .eh-service-icon { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px; color: var(--eh-forest); background: var(--eh-paper); box-shadow: 0 4px 12px #173e3108; }
+.es-home-reference .eh-service-icon .eh-icon { width: 22px; height: 22px; }
 .es-home-reference .eh-service-facts strong { display: block; margin-bottom: 4px; color: var(--eh-forest); }
-.es-home-reference .eh-offer-card { padding: 40px; border: 1px solid #dbc18870; border-radius: 24px; color: var(--eh-paper); background: var(--eh-forest); box-shadow: 0 18px 48px #173e3112; }
-.es-home-reference .eh-offer-card h3 { font-size: 2.125rem; }
-.es-home-reference .eh-offer-card .eh-coming-soon { margin: 30px 0 18px; color: var(--eh-gold); font: 500 italic 3rem/1.1 var(--eh-serif); }
-.es-home-reference .eh-offer-card > p:not(.eh-eyebrow):not(.eh-coming-soon) { font-size: .9375rem; }
-.es-home-reference .eh-offer-card .eh-button { width: 100%; margin-top: 30px; }
+.es-home-reference .eh-home .eh-booking-note { margin-top: 20px; font-size: .875rem; line-height: 1.7; }
+.es-home-reference .eh-offer-card { position: relative; overflow: hidden; min-width: 0; padding: 36px; border: 1px solid #dbc18870; border-radius: 28px; color: var(--eh-paper); background: linear-gradient(135deg, var(--eh-forest), var(--eh-deep)); box-shadow: 0 18px 48px #173e3112; }
+.es-home-reference .eh-offer-card::before { content: ''; position: absolute; top: -115px; right: -110px; width: 240px; height: 240px; border: 1px solid #dbc18840; border-radius: 50%; pointer-events: none; }
+.es-home-reference .eh-offer-card > * { position: relative; }
+.es-home-reference .eh-offer-card .eh-eyebrow { margin-bottom: 16px; }
+.es-home-reference .eh-offer-card h3 { margin-bottom: 14px; font-size: 2.125rem; }
+.es-home-reference .eh-offer-card p { color: #dce5d8; font-size: .9375rem; }
+.es-home-reference .eh-home .eh-included-list { display: grid; gap: 18px; margin: 26px 0 24px; padding-top: 26px; border-top: 1px solid #ffffff24; }
+.es-home-reference .eh-included-list li { display: flex; align-items: flex-start; gap: 12px; color: #dce5d8; font-size: .875rem; line-height: 1.65; }
+.es-home-reference .eh-included-list .eh-icon { width: 24px; height: 24px; margin-top: 2px; padding: 4px; border-radius: 50%; color: var(--eh-gold); background: #dbc18824; stroke-width: 2; }
+.es-home-reference .eh-included-list strong { display: block; margin-bottom: 2px; color: var(--eh-paper); font-size: 1rem; font-weight: 600; }
+.es-home-reference .eh-home .eh-offer-price { margin: 24px 0 0; color: var(--eh-gold); font-size: 1rem; font-weight: 700; }
+.es-home-reference .eh-offer-card .eh-button { width: 100%; margin-top: 18px; }
 .es-home-reference .eh-offer-card small { display: block; margin-top: 14px; color: #dce5d8; font-size: .8125rem; line-height: 1.6; text-align: center; }
 
 /* Native disclosure controls remain functional without JavaScript. */
@@ -185,7 +199,13 @@ body.es-home.es-v36.es-home-reference {
   .es-home-reference .eh-perspective-photo, .es-home-reference .eh-about-photo { max-width: 520px; width: 100%; justify-self: center; }
   .es-home-reference .eh-about .eh-copy { max-width: 650px; }
   .es-home-reference .eh-topic { padding: 24px; }
+  .es-home-reference .eh-offer .eh-split { gap: 36px; }
+  .es-home-reference .eh-offer .eh-copy { width: 100%; max-width: 680px; justify-self: center; }
   .es-home-reference .eh-offer-card { max-width: 600px; width: 100%; justify-self: center; }
+}
+@media (max-width: 900px) {
+  .es-home-reference .eh-stories-grid { grid-template-columns: 1fr; max-width: 680px; margin-inline: auto; }
+  .es-home-reference .eh-story-card { padding: 26px; }
 }
 @media (max-width: 760px) {
   .es-home-reference .eh-shell { width: calc(100% - 40px); }
@@ -229,14 +249,10 @@ body.es-home.es-v36.es-home-reference {
   .es-home-reference .eh-about-photo > img { border-radius: 18px; }
   .es-home-reference .eh-about-photo figcaption { inset: auto 14px 14px; padding: 16px 18px; }
   .es-home-reference .eh-credentials { margin-top: 30px; }
-  .es-home-reference .eh-first-contact { padding: 24px; }
-  .es-home-reference .eh-first-contact .eh-button { width: 100%; }
-  .es-home-reference .eh-home .eh-timeline { margin-left: 7px; padding-left: 24px; }
-  .es-home-reference .eh-timeline li::before { left: -30px; }
-  .es-home-reference .eh-timeline li > div { padding: 24px; }
+  .es-home-reference .eh-service-facts li { gap: 12px; padding: 16px; font-size: .875rem; }
+  .es-home-reference .eh-service-icon { flex-basis: 38px; width: 38px; height: 38px; border-radius: 10px; }
   .es-home-reference .eh-offer-card { padding: 30px 24px; border-radius: 20px; }
   .es-home-reference .eh-offer-card h3 { font-size: 2rem; }
-  .es-home-reference .eh-offer-card .eh-coming-soon { margin-top: 26px; font-size: 2.75rem; }
   .es-home-reference .eh-home .eh-faq-list summary { min-height: 70px; padding: 18px 20px; font-size: .9375rem; }
   .es-home-reference .eh-home .eh-faq-list details > div { padding: 0 20px 22px; }
   .es-home-reference .eh-home .eh-faq-list p { font-size: .9375rem; }
