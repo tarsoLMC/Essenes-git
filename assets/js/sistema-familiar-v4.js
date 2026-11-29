@@ -31,6 +31,7 @@ function clearAnswers() {
   storageStatus(Boolean(storage));
   step = 0;
   filter = 'all';
+  renderedStep = -1;
   render();
   toast('Respostas apagadas.');
 }
