@@ -1,0 +1,92 @@
+/* Essenes - shared design tokens: primitives, semantics, components. */
+:root {
+ --es-green-900:#173e31;
+ --es-green-800:#315b45;
+ --es-green-700:#536b50;
+ --es-paper:#fffefa;
+ --es-cream:#faf8f1;
+ --es-line:#c0cebb;
+ --es-focus:#92672e;
+ --es-space-2:8px;
+ --es-space-3:12px;
+ --es-space-4:16px;
+ --es-space-5:20px;
+ --es-space-6:24px;
+ --es-space-8:32px;
+ --es-radius-3:12px;
+ --es-radius-4:16px;
+ --es-radius-6:24px;
+ --es-radius-full:999px;
+ --es-font-body:Manrope,Arial,sans-serif;
+ --es-font-heading:'Cormorant Garamond',Cormorant,Georgia,serif;
+ --es-font-small:13px;
+ --es-font-base:16px;
+ --es-shadow-soft:0 5px 16px rgba(26,66,46,.14);
+ --es-color-primary:var(--es-green-900);
+ --es-color-primary-hover:var(--es-green-800);
+ --es-color-on-primary:var(--es-paper);
+ --es-color-surface:var(--es-cream);
+ --es-color-border:var(--es-line);
+ --es-color-focus:var(--es-focus);
+ --es-spacing-component:var(--es-space-4);
+ --es-spacing-section:var(--es-space-8);
+ --es-button-radius:var(--es-radius-full);
+ --es-button-min:48px;
+ --es-button-padding:var(--es-space-3) var(--es-space-5);
+ --es-button-font:var(--es-font-small);
+ --es-button-shadow:var(--es-shadow-soft);
+ --es-card-radius:var(--es-radius-4);
+ --es-card-padding:var(--es-spacing-component);
+}
+/* Scope to existing components: no reset of chart, dock or inline tools. */
+body:not(.wheel-page):not(.essenes-family-page) .btn:not(.btn-sm),
+body.wheel-page .action,
+body.essenes-family-page .actions .btn,
+body.essenes-family-page .quick-actions .btn {
+ min-height:var(--es-button-min);
+ padding:var(--es-button-padding);
+ border-radius:var(--es-button-radius);
+ font-family:var(--es-font-body);
+ font-size:var(--es-button-font);
+ font-weight:700;
+ line-height:1.4;
+ white-space:normal;
+ text-align:center;
+}
+body:not(.wheel-page):not(.essenes-family-page) .btn-primary,
+body.wheel-page .action.primary,
+body.essenes-family-page .actions .btn:not(.secondary):not(.outline),
+body.essenes-family-page .quick-actions .btn:not(.secondary):not(.outline) {
+ background:var(--es-color-primary);
+ color:var(--es-color-on-primary);
+ border-color:var(--es-color-primary);
+ box-shadow:var(--es-button-shadow);
+}
+body:not(.wheel-page):not(.essenes-family-page) .btn-primary:hover:not(:disabled),
+body.wheel-page .action.primary:hover:not(:disabled),
+body.essenes-family-page .actions .btn:not(.secondary):not(.outline):hover:not(:disabled),
+body.essenes-family-page .quick-actions .btn:not(.secondary):not(.outline):hover:not(:disabled) {
+ background:var(--es-color-primary-hover);
+ border-color:var(--es-color-primary-hover);
+}
+body:not(.wheel-page):not(.essenes-family-page) .btn:focus-visible,
+body.wheel-page .action:focus-visible,
+body.essenes-family-page .btn:focus-visible {
+ outline:2px solid var(--es-color-focus);
+ outline-offset:3px;
+}
+body .essenes-tool-card,
+body.wheel-page :is(.question-card,.live-card,.result-chart-card,.result-conversation),
+body.essenes-family-page :is(.quick-add,.person) {
+ border-radius:var(--es-card-radius);
+}
+@media (max-width:760px) {
+ body .essenes-tool-card,
+ body.essenes-family-page .quick-add {
+  padding:var(--es-card-padding);
+  gap:var(--es-space-3);
+ }
+ body:not(.wheel-page):not(.essenes-family-page) .section-pad {
+  padding-block:clamp(32px,8vw,56px);
+ }
+}
