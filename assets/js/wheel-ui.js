@@ -107,11 +107,11 @@
    });
    section.append(groupItems);$('score-list').append(section);
   });
-  sharePreview();focus($('result-title'));
+  sharePreview();window.EssenesToolMetrics?.complete();focus($('result-title'));
  }
  $('start').disabled=false;
  $('sample-wheel').innerHTML=core.wheelSVG([7,5,8,6,9,5,8,4,7,6,8,5],'Exemplo ilustrativo com blocos e faixas de cores; estas não são suas notas');
- $('start').addEventListener('click',()=>{index=0;editing=false;renderQuestion();});
+ $('start').addEventListener('click',()=>{index=0;editing=false;renderQuestion();window.EssenesToolMetrics?.start();});
  $('score-form').addEventListener('submit',event=>{
   event.preventDefault();direction=1;if(pending===undefined){$('question-error').textContent='Escolha uma nota ou a opção de não avaliar.';return;}
   if(editing && pending===null && scores[index]!==null && core.summarize(scores).count===1){$('question-error').textContent='Mantenha ao menos uma área avaliada para visualizar o resultado.';return;}
