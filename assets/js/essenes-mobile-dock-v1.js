@@ -25,7 +25,7 @@
  nav.className='essenes-mobile-dock';
  nav.setAttribute('aria-label','Navegação principal no celular');
  nav.innerHTML=items.map(item=>{
-  const extra=item.external?' target="_blank" rel="noopener noreferrer" aria-label="Conversar com Alexandre pelo WhatsApp (abre em outra aba)"':'';
+  const extra=item.external?' target="_blank" rel="noopener noreferrer" aria-label="Falar com terapeuta pelo WhatsApp (abre em outra aba)"':'';
   const className='essenes-mobile-dock__link'+(item.external?' essenes-mobile-dock__link--contact':'');
   return '<a class="'+className+'" data-essenes-dock="'+item.id+'" href="'+item.href.replace(/&/g,'&amp;')+'"'+extra+'><span class="essenes-mobile-dock__icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+icons[item.icon]+'</svg></span><span class="essenes-mobile-dock__label">'+item.label+'</span></a>';
  }).join('');
