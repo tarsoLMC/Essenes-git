@@ -1,0 +1,24 @@
+/* Etapa 04 - resultado da Roda da Vida, sem sobreposicoes. */
+.wheel-page #result .result-heading { margin-bottom:clamp(14px,3vw,28px); }
+.wheel-page #result .result-grid { align-items:start; }
+.wheel-page #result .result-conversation { min-width:0; padding:clamp(16px,3vw,28px); }
+.wheel-page #result .result-conversation h2 { font-size:clamp(27px,3.6vw,38px); line-height:1.12; margin:8px 0 10px; }
+.wheel-page #result .result-conversation .whatsapp { width:100%; min-height:48px; }
+.wheel-page #result .share-note { font-size:13px; line-height:1.5; }
+.wheel-page #result .wheel-result-notes { max-width:1040px; margin:16px auto 0; padding:0 16px 12px; border:1px solid var(--line); border-radius:var(--es-card-radius,16px); background:#ffffff80; }
+.wheel-page #result .wheel-result-notes .result-area-details { margin:0; border:0; }
+.wheel-page #result .wheel-result-notes summary { min-height:48px; padding:14px 0; font-size:14px; text-align:left; cursor:pointer; }
+.wheel-page #result .wheel-result-notes .wheel-category-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.wheel-page #result .wheel-group-items li { min-width:0; gap:8px; align-items:center; }
+.wheel-page #result .wheel-group-items li span:nth-child(2) { font-size:13px; line-height:1.35; overflow-wrap:anywhere; }
+.wheel-page #result .wheel-note-value { color:var(--ink); font-size:13px; font-weight:800; white-space:nowrap; }
+.wheel-page #result .wheel-result-notes .result-tools { justify-content:flex-start; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.wheel-page #result .wheel-result-notes .result-tools :is(.action,.text-button) { min-height:44px; font-size:13px; }
+@media(max-width:760px) {
+ .wheel-page #result .result-grid { gap:12px; }
+ .wheel-page #result .result-heading #result-title { font-size:clamp(28px,7.3vw,36px); }
+ .wheel-page #result .result-chart-card { padding:12px 10px; }
+ .wheel-page #result #result-wheel { max-width:360px; }
+ .wheel-page #result .wheel-result-notes { padding:0 12px 10px; margin-top:12px; }
+ .wheel-page #result .wheel-result-notes .wheel-category-legend { grid-template-columns:minmax(0,1fr); }
+}

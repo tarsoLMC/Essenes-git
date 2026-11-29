@@ -6,14 +6,12 @@
  const {areas,groups,scoreColor,scoreBand}=core;
  const scores=Array(areas.length).fill(null);
  const visited=Array(areas.length).fill(false);
- let index=0,editing=false,pending=undefined,resultDate='',contactTimer=null,contactShown=false,direction=1;
+ let index=0,editing=false,pending=undefined,resultDate='',direction=1;
  const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  function focus(el){el.focus({preventScroll:true});el.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});}
  function view(id){
-  clearTimeout(contactTimer);closeContact(false);
   document.body.classList.toggle('is-answering',id==='questionnaire');
   ['welcome','questionnaire','result'].forEach(name=>{$(name).hidden=name!==id;});
-  $('contact-launcher').hidden=id!=='result'||!contactShown;
  }
  function drawLive(){
   const preview=scores.slice();
@@ -64,7 +62,6 @@
   const link=`https://wa.me/5561981738997?text=${encodeURIComponent(text)}`;
   $('message-preview').textContent=text;
   $('result-whatsapp').href=link;
-  $('chat-whatsapp').href=link;
  }
  function renderCategoryLegend(){
   const legend=$('result-wheel-legend');legend.replaceChildren();
@@ -75,8 +72,8 @@
    group.indices.forEach(i=>{
     const li=document.createElement('li'),dot=document.createElement('span'),name=document.createElement('span'),value=document.createElement('strong');
     dot.className='wheel-num';dot.textContent=String(i+1);dot.style.setProperty('--num-color',scoreColor(scores[i]));
-    name.textContent=areas[i].name;value.textContent=scores[i]===null?'—':scores[i]+'/10';
-    value.style.color=scoreColor(scores[i]);li.append(dot,name,value);list.append(li);
+    name.textContent=areas[i].name;value.textContent=scores[i]===null?'Sem nota':scores[i]+'/10';
+    value.className='wheel-note-value';li.append(dot,name,value);list.append(li);
    });
    box.append(list);legend.append(box);
   });
@@ -106,11 +103,11 @@
     const area=areas[i],value=scores[i],color=scoreColor(value),article=document.createElement('article');
     article.className='score-row';article.style.setProperty('--row-color',color);article.style.setProperty('--score-width',`${value===null?0:value*10}%`);
     article.innerHTML=`<div class="score-row-top"><span class="score-dot" aria-hidden="true"></span><h4>${i+1}. ${area.name}</h4><strong>${value===null?'—':value+'<small>/10</small>'}</strong></div><div class="score-bar" aria-hidden="true"><i></i></div><div class="score-row-bottom"><span>${scoreBand(value)}</span><button type="button" aria-label="Editar ${area.name}">Editar</button></div>`;
-    article.querySelector('button').addEventListener('click',()=>{clearTimeout(contactTimer);editing=true;index=i;renderQuestion();});groupItems.append(article);
+    article.querySelector('button').addEventListener('click',()=>{editing=true;index=i;renderQuestion();});groupItems.append(article);
    });
    section.append(groupItems);$('score-list').append(section);
   });
-  sharePreview();focus($('result-title'));scheduleContact();
+  sharePreview();focus($('result-title'));
  }
  $('start').disabled=false;
  $('sample-wheel').innerHTML=core.wheelSVG([7,5,8,6,9,5,8,4,7,6,8,5],'Exemplo ilustrativo com blocos e faixas de cores; estas não são suas notas');
@@ -124,33 +121,6 @@
    renderResult();
   }else{index++;renderQuestion();}
  });
- function openContact(announce=false){
-  if($('result').hidden||document.hidden||document.querySelector('dialog[open]'))return;
-  clearTimeout(contactTimer);contactShown=true;sharePreview();
-  $('contact-chat').hidden=false;$('contact-launcher').hidden=true;
-  $('contact-launcher').setAttribute('aria-expanded','true');
-  if(announce)$('contact-announcement').textContent='Você pode abrir o WhatsApp com suas notas prontas para enviar a Alexandre.';
-  else $('contact-close').focus({preventScroll:true});
- }
- function closeContact(restoreFocus=false){
-  const hadFocus=$('contact-chat').contains(document.activeElement);
-  $('contact-chat').hidden=true;
-  $('contact-launcher').hidden=$('result').hidden||!contactShown;
-  $('contact-launcher').setAttribute('aria-expanded','false');
-  $('contact-announcement').textContent='';
-  if(restoreFocus&&hadFocus&&!$('contact-launcher').hidden)$('contact-launcher').focus({preventScroll:true});
- }
- function scheduleContact(){
-  clearTimeout(contactTimer);
-  if(contactShown||$('result').hidden||document.hidden||document.querySelector('dialog[open]'))return;
-  contactTimer=setTimeout(()=>openContact(true),3000);
- }
- $('contact-close').addEventListener('click',()=>closeContact(true));
- $('contact-launcher').addEventListener('click',()=>openContact());
- $('chat-whatsapp').addEventListener('click',()=>closeContact(false));
- $('result-whatsapp').addEventListener('click',()=>{clearTimeout(contactTimer);contactShown=true;closeContact(false);});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(contactTimer);else scheduleContact();});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('contact-chat').hidden){closeContact(true);}});
  $('previous').addEventListener('click',()=>{
   direction=-1;
   if(editing){renderResult();return;}
@@ -178,11 +148,11 @@
   const blob=new Blob([core.exportSVG(scores,resultDate)],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='minha-roda-da-vida-essenes.svg';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
  const dialog=$('restart-dialog');
- $('restart').addEventListener('click',()=>{clearTimeout(contactTimer);closeContact(false);dialog.showModal();$('cancel-restart').focus();});
+ $('restart').addEventListener('click',()=>{dialog.showModal();$('cancel-restart').focus();});
  $('cancel-restart').addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>{if(!$('result').hidden){$('restart').focus({preventScroll:true});scheduleContact();}});
+ dialog.addEventListener('close',()=>{if(!$('result').hidden){$('restart').focus({preventScroll:true});}});
  $('confirm-restart').addEventListener('click',()=>{
-  dialog.close();clearTimeout(contactTimer);contactShown=false;scores.fill(null);visited.fill(false);index=0;pending=undefined;editing=false;resultDate='';$('focus-area').value='';$('message-preview').textContent='';$('result-whatsapp').removeAttribute('href');$('chat-whatsapp').removeAttribute('href');$('result-wheel').replaceChildren();$('score-list').replaceChildren();
+  dialog.close();scores.fill(null);visited.fill(false);index=0;pending=undefined;editing=false;resultDate='';$('focus-area').value='';$('message-preview').textContent='';$('result-whatsapp').removeAttribute('href');$('result-wheel').replaceChildren();$('score-list').replaceChildren();
   document.querySelectorAll('#result details').forEach(details=>{details.open=false;});renderQuestion();
  });
  // A failed dependency is explained even when a cached HTML page loads an incomplete upload.
