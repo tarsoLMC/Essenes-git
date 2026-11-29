@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-const ESSENES_METRIC_EVENTS = ['page_view','home_view','contact_view','contact_customized','whatsapp_click'];
+const ESSENES_METRIC_EVENTS = ['page_view','home_view','contact_view','contact_customized','whatsapp_click','wheel_view','wheel_start','wheel_complete','wheel_whatsapp_click','family_view','family_start','family_map_view','family_whatsapp_click'];
 function essenes_metrics_path(): string { return __DIR__ . '/metricas-privadas/contagens.php'; }
 function essenes_metrics_read(): array {
     $path=essenes_metrics_path();
