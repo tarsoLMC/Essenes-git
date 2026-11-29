@@ -1,0 +1,17 @@
+/* Etapa 08 - transparencia e apresentacao profissional. */
+.es-trust-section{background:#f5f6ee;color:var(--es-color-primary,#173e31)}
+.es-trust-section h2{font-size:clamp(28px,4vw,43px);line-height:1.12;margin:10px 0 18px}
+.es-trust-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.es-trust-grid>div,.es-trust-profile{background:#fffefa;border:1px solid var(--es-color-border,#c0cebb);border-radius:var(--es-card-radius,16px);padding:clamp(14px,3vw,24px);min-width:0}
+.es-trust-grid h3{font:700 16px/1.4 var(--es-font-body,Arial,sans-serif);margin:0 0 8px}
+.es-trust-grid p,.es-trust-profile p,.es-trust-note,.es-trust-inline p{font-size:14px;line-height:1.6;margin:0}
+.es-trust-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}
+.es-trust-links a,.es-trust-profile a,.es-trust-note a,.es-trust-inline a{color:#173e31;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.es-trust-links a,.es-trust-profile a{min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:700}
+.es-trust-profile{margin:16px 0 22px;color:#173e31}
+.es-trust-profile .es-trust-label{font-size:11px;font-weight:750;letter-spacing:.06em;margin-bottom:8px}
+.es-trust-profile>strong{display:block;font-size:17px;line-height:1.4;margin-bottom:6px}
+.es-trust-inline{border-radius:16px;padding:20px;margin:24px 0}
+.es-trust-inline p+p{margin-top:10px}
+.hero-portaria .es-trust-context{font-size:12px;display:inline-block;line-height:1.5;text-decoration:underline;margin-top:4px}
+@media(max-width:760px){.es-trust-grid{grid-template-columns:1fr}.es-trust-section h2{font-size:30px}.es-trust-links{gap:0 12px}.es-trust-profile{margin:12px 0 16px}}
