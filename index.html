@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/assets/css/essenes-credibilidade-v1.css?v=20261129-trust8">
 <link rel="stylesheet" href="/assets/css/essenes-home-reference-v1.css?v=20261129-offer5">
 <link rel="stylesheet" href="/assets/css/essenes-home-conversion-v1.css?v=20261130-1">
-<script src="/assets/js/essenes-home-reference-v1.js?v=20261129-home2" defer></script>
+<script src="/assets/js/essenes-home-reference-v1.js?v=20261130-faq1" defer></script>
 <style id="essenes-offer-approved-v1">
 /* Essenes — seção de atendimento aprovada; estilos isolados em #sessao. */
 .es-home-reference #sessao.eh-offer-approved{background:radial-gradient(ellipse at 8% 0%,#e7ddcb80 0%,transparent 48%),radial-gradient(ellipse at 100% 100%,#d7dfce55 0%,transparent 42%),linear-gradient(115deg,#faf7f1,#f5f2eb 60%,#f0f3eb);color:#173b2c}
@@ -258,6 +258,19 @@
 }
 </style>
 <link rel="stylesheet" href="/assets/css/essenes-home-viewport-v1.css?v=20261130-proportion1">
+<style>
+/* FAQ progressivo: quatro perguntas iniciais, cinco sob expansao nativa. */
+body.es-home-reference .eh-home .eh-faq-more{display:block;margin:10px 0 0;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none}
+body.es-home-reference .eh-home .eh-faq-more>summary{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;min-height:44px;margin:0 auto;padding:8px 16px;list-style:none;cursor:pointer;color:var(--eh-forest);background:transparent;border:1px solid var(--eh-border);border-radius:999px;font:700 14px/1.4 var(--eh-sans);text-align:center}
+body.es-home-reference .eh-home .eh-faq-more>summary::-webkit-details-marker{display:none}
+body.es-home-reference .eh-home .eh-faq-more>summary::marker{content:""}
+body.es-home-reference .eh-home .eh-faq-more>summary::before,body.es-home-reference .eh-home .eh-faq-more>summary::after{content:none}
+body.es-home-reference .eh-home .eh-faq-more>summary:hover{background:var(--eh-cream)}
+body.es-home-reference .eh-home .eh-faq-more-icon{width:21px;height:21px;flex:0 0 21px;color:var(--eh-gold-ink)}
+body.es-home-reference .eh-home .eh-faq-more .eh-faq-less-label,body.es-home-reference .eh-home .eh-faq-more[open] .eh-faq-more-label,body.es-home-reference .eh-home .eh-faq-more[open] .eh-faq-plus-vertical{display:none}
+body.es-home-reference .eh-home .eh-faq-more[open] .eh-faq-less-label{display:inline}
+body.es-home-reference .eh-home .eh-faq-more>.eh-faq-extra-list{margin-top:10px}
+</style>
 </head>
 <body class="es-home es-v36 es-home-reference" data-fx-theme="essenes">
 <!-- ESSENES_INTRO_START -->
@@ -574,12 +587,17 @@
         <details><summary>Como é realizado o atendimento?</summary><div><p>O atendimento com Alexandre é individual e exclusivamente online, em plataforma de videochamada informada previamente. Você precisa de conexão à internet e de um ambiente reservado. As informações compartilhadas são tratadas com sigilo; gravações e divulgação do conteúdo dependem de autorização expressa.</p></div></details>
         <details id="sessoes-incluidas"><summary>Quais serviços estão disponíveis e o que está incluído?</summary><div><p>O atendimento inclui uma sessão principal de Constelação Familiar, com duração aproximada de 1 hora, e uma sessão de feedback de aproximadamente 20 minutos, realizada após 21 dias da sessão principal. O retorno é um momento para conversar sobre o processo realizado. Os dois encontros são online.</p></div></details>
         <details id="pagamento-e-agendamento"><summary>Como funcionam o pagamento e o agendamento?</summary><div><p>Consulte o valor e as datas disponíveis pelo WhatsApp. O pagamento é antecipado, por link de cobrança ou boleto enviado ao seu e-mail ou telefone. Você pode escolher Pix, boleto bancário ou cartão no ambiente de pagamento. A confirmação definitiva do agendamento ocorre após a compensação do pagamento.</p></div></details>
+      </div>
+      <details class="eh-faq-more" id="mais-perguntas">
+        <summary class="eh-faq-more-toggle"><span class="eh-faq-more-label">Ver mais perguntas</span><span class="eh-faq-less-label">Ver menos perguntas</span><svg aria-hidden="true" class="eh-faq-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path class="eh-faq-plus-vertical" d="M12 8v8"/></svg></summary>
+        <div class="faq-list eh-faq-list eh-faq-extra-list">
         <details id="cancelamento-e-reagendamento"><summary>Posso cancelar ou reagendar?</summary><div><p>Solicite o cancelamento ou reagendamento com pelo menos 24 horas de antecedência. Cancelamentos ou ausências sem aviso nesse prazo poderão gerar cobrança integral, a critério do terapeuta. Em caso de falha técnica grave de conexão por qualquer das partes, a sessão será reagendada sem custo adicional.</p></div></details>
         <details><summary>Como faço o primeiro contato?</summary><div><p>Toque em “Falar com terapeuta” para abrir o WhatsApp com uma mensagem preparada. Você pode editá-la e decidir se deseja enviar. O contato não confirma um agendamento.</p></div></details>
         <details id="ferramentas"><summary>Posso conhecer as ferramentas gratuitas?</summary><div><p>Sim. A <a href="/roda-da-vida.html">Roda da Vida</a> e o <a href="/sistema-familiar.html">Sistema Familiar</a> continuam disponíveis, sem cadastro. São recursos de reflexão e organização, sem finalidade diagnóstica.</p><p>Na Roda, as notas entram na mensagem preparada quando você escolhe conversar sobre o resultado. No Sistema Familiar, o mapa e as respostas ficam neste navegador quando o armazenamento está disponível. <a href="/privacidade.html">Saiba mais sobre privacidade.</a></p></div></details>
         <details><summary>A Constelação Familiar substitui cuidados de saúde?</summary><div><p>Não. Ela não substitui psicoterapia, acompanhamento psicológico, psiquiátrico ou médico. O Essenes não oferece diagnóstico ou tratamento de saúde por meio da Constelação Familiar.</p></div></details>
         <details id="conteudos"><summary>Onde posso entender melhor a proposta?</summary><div><p>Conheça os <a href="/conteudos.html">conteúdos do Essenes</a> e as referências oficiais abaixo. Para dúvidas sobre o atendimento, converse diretamente com Alexandre.</p></div></details>
-      </div>
+        </div>
+      </details>
       <aside class="eh-references" id="referencias-oficiais" aria-labelledby="references-title">
         <h3 id="references-title">Referências e transparência</h3>
         <p>A Portaria nº 702/2018 incluiu a Constelação Familiar na PNPIC. Essa inclusão não demonstra eficácia clínica nem representa credenciamento do Essenes pelo SUS. A Nota Técnica CFP nº 1/2023 aponta incompatibilidades com o exercício da Psicologia.</p>
