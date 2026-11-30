@@ -1,0 +1,149 @@
+/* Essenes: camada mobile-first para as 15 páginas públicas.
+   Exclusivamente abaixo de 761px. Mantém formulários, gráficos e armazenamento originais. */
+@media(max-width:760px){
+  body:not(.wheel-page):not(.essenes-family-page):not(.es-home-reference) .container{width: min(620px,calc(100% - 32px));max-width:100%;min-width:0}
+  body:not(.wheel-page):not(.essenes-family-page) .site-header .header-row{min-height:58px;gap:10px;padding-block:6px}
+  body:not(.wheel-page):not(.essenes-family-page) .site-header .menu-toggle{min-width:44px;min-height:44px}
+  body:not(.wheel-page):not(.essenes-family-page) .site-header .brand{min-width:0}
+  body:not(.wheel-page):not(.essenes-family-page) .mobile-menu a{min-height:44px;display:flex;align-items:center}
+  body:not(.wheel-page):not(.essenes-family-page) :is(.article-main,.hub-main,.v36-contact,.essenes-tools,.legal-content) :is(h1,h2,h3){text-wrap:balance;overflow-wrap:break-word}
+  body:not(.wheel-page):not(.essenes-family-page) :is(.article-main,.hub-main,.v36-contact,.essenes-tools,.legal-content) :is(p,li){overflow-wrap:anywhere}
+  body:not(.wheel-page):not(.essenes-family-page) :is(.article-main,.hub-main,.v36-contact,.essenes-tools) .btn{min-height:46px;padding:10px 15px;line-height:1.4;font-size:14px}
+  /* Guias: entrada curta, foto panorâmica, índice compacto e leitura em coluna. */
+  body .article-main .article-hero{padding-block:20px 25px}
+  body .article-main .article-hero-grid{grid-template-columns:minmax(0,1fr);gap:15px}
+  body .article-main .article-hero-copy{min-width:0}
+  body .article-main .article-hero h1{font-size:clamp(34px,8.7vw,48px);line-height:1.05;margin-block:10px 12px}
+  body .article-main .article-hero-copy>p:not(.eyebrow){font-size:15px;line-height:1.55}
+  body .article-main .article-hero-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px;align-items:center}
+  body .article-main .article-hero-actions>.btn{width:auto;flex:1 1 185px}
+  body .article-main .article-hero-actions>span{font-size:12px;line-height:1.4}
+  body .article-main .article-hero-image{height:auto;min-height:0;max-height:230px;aspect-ratio:16/8.5;border-radius:15px;overflow:hidden}
+  body .article-main .article-hero-image img{object-position:50% 30%}
+  body .article-main .article-layout{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:22px 30px}
+  body .article-main .article-aside{display:grid;gap:10px;min-width:0}
+  body .article-main .aside-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;padding:13px;border-radius:12px}
+  body .article-main .aside-box>span{grid-column:1/-1;font-size:11px;margin-bottom:4px}
+  body .article-main .aside-box>a{min-height:44px;display:flex;align-items:center;font-size:12px;line-height:1.35;min-width:0;overflow-wrap:anywhere;margin:0;padding:6px 0}
+  body .article-main .aside-cta{padding:13px;border-radius:12px;margin:0}
+  body .article-main .aside-cta a{display:inline-flex;align-items:center;min-height:44px}
+  body .article-main .article-body{min-width:0}
+  body .article-main .article-body :is(p,li){font-size:15px;line-height:1.7}
+  body .article-main .article-body h2{font-size:clamp(25px,6.8vw,34px);line-height:1.15;margin-bottom:10px}
+  body .article-main .article-section{padding-block:18px;margin:0;scroll-margin-top:80px}
+  body .article-main :is(.article-summary,.article-callout,.article-note){padding:14px 15px;margin-block:14px;border-radius:10px}
+  body .article-main :is(.es-trust-profile,.es-trust-section){padding:14px;margin-block:15px;border-radius:12px;min-width:0}
+  body .article-main .article-faq summary{min-height:48px;font-size:14px}
+  body .article-main .article-mid-cta{padding:18px 15px;border-radius:14px}
+  body .article-main .related.section-pad{padding-block:25px}
+  /* Catálogo de conteúdos: cards horizontais compactos em uma coluna, títulos legíveis. */
+  body .hub-main .hub-hero{padding-block:20px 24px}
+  body .hub-main .hub-hero .container{text-align:left;padding-block:0}
+  body .hub-main .hub-hero h1{font-size:clamp(35px,9vw,48px);line-height:1.08;margin:10px 0 12px}
+  body .hub-main .hub-hero .container>p:not(.eyebrow){font-size:15px;line-height:1.55;margin:0 0 7px}
+  body .hub-main .hub-list{padding-block:20px 32px}
+  body .hub-main .hub-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  body .hub-main .hub-card{min-height:0;padding:15px 17px;border-radius:13px;gap:6px}
+  body .hub-main .hub-card>span{font-size:10px;letter-spacing:.07em;margin:0 0 5px}
+  body .hub-main .hub-card h2{font-size:clamp(24px,6.4vw,30px);line-height:1.13;margin:0 0 7px}
+  body .hub-main .hub-card p{font-size:13px;line-height:1.55;margin:0 0 6px}
+  body .hub-main .hub-card b{display:block;margin-top:6px;font-size:12px}
+  body .hub-main .hub-cta .container{gap:12px;padding-block:20px}
+  body .hub-main .hub-cta h2{font-size:clamp(26px,7vw,35px);line-height:1.1}
+  /* Ferramentas: menos espaço antes dos botões, descrição sem truncamento. */
+  body .essenes-tools{padding-block:24px 32px}
+  body .essenes-tools h1{font-size:clamp(35px,8.8vw,46px);line-height:1.08}
+  body .essenes-tools .tools-lead{font-size:15px;line-height:1.55;margin-block:10px 16px}
+  body .essenes-tools-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  body .essenes-tools .essenes-tool-card{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px;border-radius:15px}
+  body .essenes-tools .essenes-tool-card h2{font-size:clamp(27px,7.5vw,34px);line-height:1.1}
+  body .essenes-tools .essenes-tool-card p{font-size:14px;line-height:1.55}
+  body .essenes-tools .essenes-tool-card .btn{width:100%;margin:4px 0 0;min-height:46px}
+  body .essenes-tools .tools-more{margin-top:15px;font-size:13px;line-height:1.6}
+  /* Contato: WhatsApp na primeira tela, formulário opcional sem rolagem desnecessária. */
+  body .v36-contact .v36-contact-hero{padding:20px 0 13px}
+  body .v36-contact .v36-contact-hero h1{font-size:clamp(37px,9.4vw,48px);line-height:1.03;margin:9px 0 12px}
+  body .v36-contact .v36-contact-hero p:not(.eyebrow){font-size:15px;line-height:1.55}
+  body .v36-contact .v36-contact-quick{gap:8px;margin-top:14px}
+  body .v36-contact .v36-contact-quick>.btn{width:100%}
+  body .v36-contact .v36-contact-quick>.text-link{min-height:44px;display:inline-flex;align-items:center}
+  body .v36-contact .es-trust-profile{padding:13px;margin-block:10px;border-radius:12px}
+  body .v36-contact .v36-contact-grid{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 0}
+  body .v36-contact :is(.v36-contact-form,.v36-contact-channels){min-width:0;padding:16px;border-radius:15px}
+  body .v36-contact :is(.v36-contact-form,.v36-contact-channels) h2{font-size:clamp(26px,7vw,33px);line-height:1.12;margin-bottom:8px}
+  body .v36-contact .v36-contact-form>p{font-size:14px;line-height:1.55;margin-bottom:13px}
+  body .v36-contact .v36-contact-form fieldset{margin-bottom:14px}
+  body .v36-contact .v36-intents{gap:7px}
+  body .v36-contact .v36-intent{min-height:48px;padding:10px;font-size:14px;line-height:1.4}
+  body .v36-contact :is(input:not([type=radio]),select,textarea){font-size:16px;max-width:100%}
+  body .v36-contact .v36-fields{gap:10px}
+  body .v36-contact textarea.v36-preview{min-height:110px}
+  body .v36-contact .v36-send{display:flex;flex-wrap:wrap;gap:8px}
+  body .v36-contact .v36-send>a{flex:1 1 100%}
+  body .v36-contact .v36-send>button{min-height:44px;flex:1 1 110px}
+  body .v36-contact .v36-privacy{font-size:12px;line-height:1.5}
+  body .v36-contact .v36-channel{min-height:48px;overflow-wrap:anywhere}
+  /* Roda da Vida: convite curto e roda de exemplo menor. Não altera as notas nem o envio. */
+  body.wheel-page #welcome.welcome:not([hidden]){grid-template-columns:minmax(0,1fr);gap:12px;padding-block:22px 26px;width:calc(100% - 32px)}
+  body.wheel-page #welcome .welcome-copy{min-width:0}
+  body.wheel-page #welcome h1{font-size:clamp(36px,9vw,48px);line-height:1.05;margin:10px 0 12px}
+  body.wheel-page #welcome .intro-copy{font-size:15px;line-height:1.55}
+  body.wheel-page #welcome .intro-sub{font-size:14px;line-height:1.5;margin:8px 0 16px}
+  body.wheel-page #welcome .primary{min-height:48px;font-size:14px}
+  body.wheel-page #welcome .quick-facts{margin:12px 0 7px;gap:6px;font-size:11px;line-height:1.45}
+  body.wheel-page #welcome .quiet{font-size:12px;line-height:1.5}
+  body.wheel-page #welcome .welcome-art{width:100%;max-width:340px;margin:0 auto;padding:8px 0 10px;min-width:0}
+  body.wheel-page #welcome .sample-wheel{max-width:285px;width:100%;margin:0 auto}
+  body.wheel-page #welcome .floating-note{display:none}
+  body.wheel-page #welcome .art-label{font-size:10px;margin:0}
+  body.wheel-page #welcome .example-label{font-size:11px;line-height:1.4}
+  body.wheel-page #questionnaire.workspace:not([hidden]){width:calc(100% - 24px);padding-block:14px 25px;gap:12px;grid-template-columns:minmax(0,1fr)}
+  body.wheel-page #questionnaire .question-card{min-width:0;padding:15px 13px;border-radius:15px}
+  body.wheel-page #questionnaire .question-card h2{font-size:clamp(27px,7.2vw,34px)}
+  body.wheel-page #questionnaire .score-options{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  body.wheel-page #questionnaire .score-options label{min-height:44px;min-width:0}
+  body.wheel-page #questionnaire .question-actions{gap:8px;margin-top:14px}
+  body.wheel-page #questionnaire .question-actions .action{min-height:48px;font-size:14px}
+  body.wheel-page #questionnaire .question-foot{margin-top:12px;padding-top:10px;font-size:12px;line-height:1.5}
+  body.wheel-page #result.result:not([hidden]){width:calc(100% - 28px);padding-block:18px 26px}
+  body.wheel-page #result .result-heading{margin-bottom:12px}
+  body.wheel-page #result .result-conversation{padding:16px}
+  body.wheel-page #result .result-conversation>.whatsapp{margin-top:14px;font-size:14px;min-height:48px}
+  /* Sistema Familiar: cabeçalho curto, formulário e mapa com suas dimensões originais. */
+  body.essenes-family-page main>.hero{padding:18px 16px 16px}
+  body.essenes-family-page main>.hero h1{font-size:clamp(35px,8.8vw,46px);line-height:1.04;margin:8px 0 10px}
+  body.essenes-family-page main>.hero>p{font-size:15px;line-height:1.5;max-width:42ch}
+  body.essenes-family-page main>.hero .hero-foot{margin-top:10px;gap:6px;flex-wrap:wrap;font-size:10px}
+  body.essenes-family-page main>.hero .hero-art{opacity:.28;pointer-events:none}
+  body.essenes-family-page #workspace .content{min-width:0;padding:14px 14px 26px}
+  body.essenes-family-page #workspace .mobile-progress{margin-bottom:9px}
+  body.essenes-family-page #workspace .family-data-reminder{padding:10px 12px;margin-bottom:10px;font-size:12px;line-height:1.45}
+  body.essenes-family-page #workspace .content :is(input,select,textarea){font-size:16px;max-width:100%}
+  body.essenes-family-page #workspace .content .family-quick-start{gap:9px}
+  body.essenes-family-page #workspace .content .quick-add{padding:13px;gap:9px}
+  body.essenes-family-page #workspace .content .family-quick-people{gap:7px}
+  body.essenes-family-page #workspace .content .actions{margin-top:14px;padding-top:12px;gap:8px}
+  body.essenes-family-page #workspace .content .actions .btn{min-height:48px;font-size:14px}
+  /* Política e página de erro: conteúdo integral, largura de leitura e alvos de toque. */
+  body .legal-content{padding-block:23px 30px;overflow-wrap:anywhere}
+  body .legal-content h1{font-size:clamp(34px,8.8vw,46px);line-height:1.08}
+  body .legal-content h2{font-size:clamp(24px,6.3vw,30px);line-height:1.2;margin-top:22px}
+  body .legal-content p{font-size:15px;line-height:1.7}
+  body .error-shell{min-height:100svh;padding:16px}
+  body .error-card{padding:24px 16px}
+  body .error-card h1{font-size:clamp(31px,8vw,40px)}
+  body .error-actions{gap:8px}
+  body .error-actions>.btn{flex:1 1 140px;min-height:46px}
+  body:not(.wheel-page):not(.essenes-family-page):not(.es-home-reference) .site-footer .footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  body:not(.wheel-page):not(.essenes-family-page):not(.es-home-reference) .site-footer .footer-brand{grid-column:1/-1;min-width:0}
+  body:not(.wheel-page):not(.essenes-family-page) .site-footer a{overflow-wrap:anywhere}
+  body.essenes-has-mobile-dock nav.essenes-mobile-dock{gap:3px;padding:4px;min-height:58px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  body.essenes-has-mobile-dock nav.essenes-mobile-dock .essenes-mobile-dock__link{min-height:49px}
+}
+@media(max-width:350px){
+  body.wheel-page #questionnaire .score-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+  body:not(.wheel-page):not(.essenes-family-page):not(.es-home-reference) .container{width:calc(100% - 24px)}
+}
+@media(max-height:430px) and (orientation:landscape) and (max-width:900px){
+  body.essenes-has-mobile-dock nav.essenes-mobile-dock{display:none}
+}
