@@ -7,7 +7,12 @@
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
     if (!id) return;
     const target = document.getElementById(id);
-    if (target?.matches('details')) target.open = true;
+    if (target?.matches('details')) {
+      const more = target.closest('.eh-faq-more');
+      if (more && more !== target) more.open = true;
+      target.open = true;
+      if (more && more !== target) requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+    }
   };
   openLinkedDetails();
   window.addEventListener('hashchange', openLinkedDetails);
