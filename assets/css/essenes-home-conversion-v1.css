@@ -1,0 +1,66 @@
+/* Essenes Conversion Experience: home only. Extends existing visual tokens. */
+.es-home-reference .eh-hero .ehc-hero-note{margin:12px 0 0;color:#e0e7dc;font-size:.875rem;line-height:1.5}
+.es-home-reference .eh-hero .eh-actions{margin-top:24px}
+.es-home-reference .eh-hero .ehc-hero-cta{min-height:56px}
+.es-home-reference .ehc-about-action{margin-top:28px;border-top:1px solid var(--eh-border);padding-top:24px}
+.es-home-reference .ehc-about-action p{margin:0 0 14px}
+.es-home-reference .ehc-tools{background:linear-gradient(170deg,var(--eh-cream),#edf1e8)}
+.es-home-reference .ehc-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1000px;margin-inline:auto}
+.es-home-reference .ehc-tool-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--eh-paper);border:1px solid var(--eh-border);border-radius:24px;box-shadow:0 12px 36px #173e310c;transition:box-shadow .22s ease}
+.es-home-reference .ehc-tool-card:hover{box-shadow:0 18px 44px #173e311a}
+.es-home-reference .ehc-tool-visual{position:relative;isolation:isolate;display:grid;align-items:center;justify-items:center;min-height:210px;padding:36px 24px 14px;background:radial-gradient(ellipse at 50% 45%,#315a46 0%,var(--eh-deep) 74%);overflow:hidden}
+.es-home-reference .ehc-tool-visual::before,.es-home-reference .ehc-tool-visual::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #dbc18825;border-radius:50%;width:280px;height:280px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.es-home-reference .ehc-tool-visual::after{width:340px;height:340px}
+.es-home-reference .ehc-tool-visual svg{display:block;width:min(100%,340px);height:auto;overflow:visible}
+.es-home-reference .ehc-visual-tag{position:absolute;top:16px;left:20px;color:var(--eh-gold);font:600 .72rem/1.4 var(--eh-sans);letter-spacing:.13em}
+.es-home-reference .ehc-tool-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:28px;gap:12px}
+.es-home-reference .ehc-tool-kicker{color:var(--eh-gold-ink);font:700 .75rem/1.4 var(--eh-sans);letter-spacing:.1em}
+.es-home-reference .ehc-tool-content h3{margin:0;font-size:clamp(1.85rem,3vw,2.45rem)}
+.es-home-reference .ehc-tool-content p{margin:0 0 8px;max-width:40ch;line-height:1.65}
+.es-home-reference .ehc-tool-content .eh-button{margin-top:auto;width:100%;justify-content:space-between;min-height:54px}
+.es-home-reference .ehc-tools-note{display:flex;align-items:center;justify-content:center;gap:10px;max-width:700px;margin:24px auto 0;text-align:center;font-size:.875rem;line-height:1.6}
+.es-home-reference .ehc-tools-note .eh-icon{width:21px;height:21px;color:var(--eh-green)}
+.es-home-reference .ehc-timeline{list-style:none;padding:22px 0 0;margin:24px 0 18px;border-top:1px solid #ffffff29;display:grid;gap:10px}
+.es-home-reference .ehc-timeline li{display:flex;align-items:center;gap:14px;min-width:0}
+.es-home-reference .ehc-timeline li:not(.ehc-timeline-gap){padding:17px 14px;background:#ffffff09;border:1px solid #ffffff20;border-radius:15px}
+.es-home-reference .ehc-step-number{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1px solid #dbc18885;color:var(--eh-gold);font:600 1.5rem/1 var(--eh-serif)}
+.es-home-reference .ehc-timeline li div{display:grid;gap:4px;min-width:0;color:#e0e7dc;font-size:.875rem;line-height:1.5}
+.es-home-reference .ehc-timeline strong{color:var(--eh-paper);font-size:1.05rem;font-weight:700}
+.es-home-reference .ehc-duration{color:var(--eh-gold);font-size:.8125rem;font-weight:700}
+.es-home-reference .ehc-timeline-gap{color:var(--eh-gold);font-size:.8125rem;font-weight:600;min-height:22px}
+.es-home-reference .ehc-timeline-gap>span:first-child{width:1px;height:22px;margin-left:36px;margin-right:22px;background:#dbc18885}
+.es-home-reference .eh-offer-card .ehc-included-note{display:flex;gap:9px;align-items:flex-start;margin:0;font-size:.875rem}
+.es-home-reference .ehc-included-note .eh-icon{color:var(--eh-gold);width:22px;height:22px;margin-top:2px}
+.es-home-reference .ehc-contact{background:#edf1e8}
+.es-home-reference .ehc-intents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:850px;margin:auto}
+.es-home-reference .ehc-intent{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;border:1px solid #c8d4c7;border-radius:16px;color:var(--eh-forest);background:var(--eh-paper);font:700 .95rem/1.5 var(--eh-sans);text-decoration:none;transition:background-color .18s,border-color .18s,box-shadow .18s}
+.es-home-reference .ehc-intent:hover{background:#f8f7f0;border-color:var(--eh-green);box-shadow:0 8px 24px #173e310c}
+.es-home-reference .ehc-intent:active{background:#e0e8da}
+.es-home-reference .ehc-intent>span:nth-child(2){flex:1;min-width:0}
+.es-home-reference .ehc-intent-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;background:#e6ede3;color:var(--eh-green);border-radius:12px}
+.es-home-reference .ehc-intent>.eh-icon{width:20px;height:20px;color:var(--eh-green)}
+.es-home-reference .ehc-intent:focus-visible,.es-home-reference .ehc-tool-content a:focus-visible{outline:3px solid #a5762c;outline-offset:4px}
+@media(max-width:760px){
+ .es-home-reference .eh-hero-grid{padding-top:30px;gap:26px}
+ .es-home-reference .eh-hero h1{font-size:clamp(2.625rem,10.7vw,4.2rem)}
+ .es-home-reference .eh-hero .eh-hero-lead{margin-top:16px;line-height:1.55}
+ .es-home-reference .eh-hero .eh-actions{margin-top:20px}
+ .es-home-reference .eh-hero .ehc-hero-note{font-size:.8125rem;margin-top:10px}
+ .es-home-reference .ehc-tools-grid,.es-home-reference .ehc-intents{grid-template-columns:1fr;gap:14px}
+ .es-home-reference .ehc-tool-content{padding:24px 20px}
+ .es-home-reference .ehc-tool-visual{min-height:190px;padding:34px 16px 14px}
+ .es-home-reference .ehc-tool-card{border-radius:20px}
+ .es-home-reference .ehc-about-action .eh-button{width:100%}
+ .es-home-reference .ehc-tools-note{font-size:.8125rem;align-items:flex-start}
+ .es-home-reference .ehc-intent{min-height:66px;padding:12px 14px;gap:12px}
+ .es-home-reference .ehc-timeline li:not(.ehc-timeline-gap){padding:14px 12px}
+}
+@media(max-width:350px){
+ .es-home-reference .ehc-tool-content .eh-button{font-size:.875rem;padding-inline:14px}
+ .es-home-reference .ehc-timeline li{gap:10px}
+ .es-home-reference .ehc-step-number{flex-basis:38px;width:38px;height:38px}
+ .es-home-reference .ehc-intent{font-size:.875rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .es-home-reference .ehc-tool-card,.es-home-reference .ehc-intent{transition:none}
+}
