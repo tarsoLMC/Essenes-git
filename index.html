@@ -243,6 +243,19 @@
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.es-home-reference .eh-home *{scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="/assets/css/essenes-mobile-first-v3.css?v=20261130-mobile3" media="(max-width:760px)">
+<style id="essenes-mobile-overflow-v4">
+/* Remove legacy horizontal track sizing from the mobile topic grid.
+   Do not mask document overflow; contain the intentionally scrollable stories. */
+@media(max-width:760px){
+.es-home-reference #reconhecer .eh-carousel,.es-home-reference #reconhecer .eh-topics{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.es-home-reference #reconhecer .eh-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto;margin:0;padding:0;gap:8px;overflow:visible;scroll-snap-type:none}
+.es-home-reference #reconhecer .eh-topic{width:auto;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.es-home-reference #depoimentos .eh-stories-grid{display:flex;gap:10px;width:100%;max-width:100%;min-width:0;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.es-home-reference #depoimentos .eh-story-card{flex:0 0 82%;width:82%;max-width:100%;min-width:0;overflow-wrap:anywhere;scroll-snap-align:start}
+.es-home-reference .eh-home .eh-shell{max-width:100%;min-width:0}
+.es-home-reference .eh-home .eh-split>*{min-width:0}
+}
+</style>
 </head>
 <body class="es-home es-v36 es-home-reference" data-fx-theme="essenes">
 <!-- ESSENES_INTRO_START -->
@@ -411,8 +424,8 @@
         <h2 id="recognition-title">O que pede atenção <em>na sua vida hoje?</em></h2>
         <p><span class="ehm-wide">Alguns temas que podem fazer parte da sua reflexão.</span><span class="ehm-narrow">Qual desses temas faz sentido para você?</span></p>
       </div>
-      <div class="eh-carousel" data-slider aria-label="Temas para reflexão">
-        <div class="eh-topics" data-slider-track>
+      <div class="eh-carousel" role="group" aria-label="Temas para reflexão">
+        <div class="eh-topics">
           <article class="eh-topic"><svg class="eh-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><h3>Relações que se repetem</h3><p><span class="ehm-wide">Você percebe situações parecidas nos seus relacionamentos e quer olhar para elas com mais atenção.</span><span class="ehm-narrow">Padrões nos relacionamentos.</span></p></article>
 <article class="eh-topic"><svg class="eh-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M16 14a5 5 0 0 1 6 5v2"/></svg><h3>Questões em família</h3><p><span class="ehm-wide">Conversas difíceis, expectativas e vínculos familiares que você gostaria de compreender melhor.</span><span class="ehm-narrow">Vínculos e conversas difíceis.</span></p></article>
 <article class="eh-topic"><svg class="eh-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg><h3>Um momento de escolha</h3><p><span class="ehm-wide">Decisões importantes pedem uma pausa para reconhecer o que faz sentido para você.</span><span class="ehm-narrow">Decisões e novos caminhos.</span></p></article>
@@ -420,11 +433,7 @@
 <article class="eh-topic"><svg class="eh-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12a20 20 0 0 0 18 0M12 11v4"/></svg><h3>Trabalho e vida pessoal</h3><p><span class="ehm-wide">Você quer refletir sobre o lugar do trabalho, do dinheiro e das responsabilidades na sua história.</span><span class="ehm-narrow">Responsabilidades e equilíbrio.</span></p></article>
 <article class="eh-topic"><svg class="eh-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4C8 2 2 7 4 15c2 8 17 6 16-11ZM5 20 16 9"/></svg><h3>Tempo para se escutar</h3><p><span class="ehm-wide">Um espaço reservado para falar do que está vivendo, sem precisar chegar com todas as respostas.</span><span class="ehm-narrow">Escuta, sem julgamentos.</span></p></article>
         </div>
-        <div class="v33-slider-controls eh-carousel-controls" hidden>
-          <button type="button" data-slide-prev aria-label="Ver tema anterior">Anterior</button>
-          <span aria-live="polite" aria-atomic="true"><span data-slide-index>1</span> de <span data-slide-total>6</span></span>
-          <button type="button" data-slide-next aria-label="Ver próximo tema">Próximo</button>
-        </div>
+        
       </div>
     </div>
   </section>
