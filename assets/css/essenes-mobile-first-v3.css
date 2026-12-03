@@ -147,3 +147,9 @@
 @media(max-height:430px) and (orientation:landscape) and (max-width:900px){
   body.essenes-has-mobile-dock nav.essenes-mobile-dock{display:none}
 }
+@media(max-width:760px){
+  body:not(.es-home-reference) .site-footer .footer-grid>div>a:not(.brand){display:flex;align-items:center;min-height:44px}
+  body:not(.es-home-reference) .site-footer .footer-bottom a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+  .breadcrumbs a,.v36-contact .text-link{display:inline-flex;align-items:center;min-height:44px}
+  .v33-back-top{min-width:44px;min-height:44px}
+}

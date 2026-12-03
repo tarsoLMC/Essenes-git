@@ -29,6 +29,7 @@ ExpiresByType text/css "access plus 30 days"
 ExpiresByType application/javascript "access plus 30 days"
 ExpiresByType text/javascript "access plus 30 days"
 ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
 ExpiresByType image/svg+xml "access plus 30 days"
 ExpiresByType font/woff2 "access plus 180 days"
 </IfModule>
@@ -41,7 +42,7 @@ Header set Cache-Control "max-age=0, must-revalidate"
 Header set Cache-Control "public, max-age=2592000"
 Header set X-Content-Type-Options "nosniff"
 </FilesMatch>
-<FilesMatch "\.(?:webp|svg)$">
+<FilesMatch "\.(?:webp|svg|jpe?g)$">
 Header set Cache-Control "public, max-age=2592000"
 Header set X-Content-Type-Options "nosniff"
 </FilesMatch>
