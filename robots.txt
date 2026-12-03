@@ -1,6 +1,10 @@
 User-agent: *
-Disallow: /metricas-
 Allow: /
+
+# Painel, contagens internas e a página de erro não entram na busca.
+Disallow: /metricas-
+Disallow: /metricas-privadas/
+Disallow: /tools/
 Disallow: /404.html
 
 Sitemap: https://essenes.com.br/sitemap.xml

@@ -172,3 +172,15 @@ body.es-home-reference .site-footer{background:var(--ds-deep);padding-top:24px}b
 @media(prefers-reduced-motion:reduce){.es-home-reference .eh-home *,.es-home-reference .eh-home *::before,.es-home-reference .eh-home *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.es-home-reference .eh-home .eh-button:hover{transform:none}}
 
 @media(min-width:1001px){body.es-home-reference header.site-header .header-row{width:min(var(--ds-shell),calc(100% - 2 * var(--ds-gutter)))}}
+
+/* Barra superior: o texto precisa continuar claro sobre o verde escuro. */
+.es-home-reference .eh-topline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;min-height:36px;padding:6px 16px;text-align:center;background:var(--ds-deep);color:#f3ebdc;font:400 13px/1.4 var(--ds-sans)}
+.es-home-reference .eh-topline span{color:#f3ebdc}
+.es-home-reference .eh-topline span+span{border-left:1px solid #597164;padding-left:18px}
+@media(max-width:760px){
+  .es-home-reference .eh-topline{min-height:32px;font-size:12px;padding-inline:12px}
+  .es-home-reference .eh-topline span+span{display:none;border:0;padding:0}
+  body.es-home-reference .site-footer .footer-grid>div>a:not(.brand){display:flex;align-items:center;min-height:44px}
+  body.es-home-reference .site-footer .footer-bottom a,.es-home-reference .eh-portaria a{display:inline-flex;align-items:center;min-height:44px}
+  body.es-home-reference .site-footer .footer-bottom a{padding:8px 6px}
+}
