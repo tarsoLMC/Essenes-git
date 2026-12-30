@@ -4,9 +4,9 @@
  const form=document.querySelector('[data-contact-form]');
  if(!form)return;
  const intents={
-  valores:{label:'Consultar valores e horários',text:'Olá, Alexandre! Conheci o Essenes e gostaria de consultar o valor e os horários para uma sessão individual online de Constelação Familiar Sistêmica.'},
-  duvida:{label:'Tirar uma dúvida sobre a sessão',text:'Olá, Alexandre! Conheci o Essenes e gostaria de entender como funciona a sessão individual online de Constelação Familiar Sistêmica antes de decidir se agendo.'},
-  roda:{label:'Conversar sobre a Roda da Vida',text:'Olá, Alexandre! Conheci a Roda da Vida do Essenes e gostaria de conversar sobre o exercício e conhecer o atendimento individual online.'}
+  valores:{label:'Consultar valores e horários',text:'Olá! Gostaria de consultar com o terapeuta o valor e os horários para uma sessão individual online de Constelação Familiar Sistêmica.'},
+  duvida:{label:'Tirar uma dúvida sobre a sessão',text:'Olá! Gostaria de falar com o terapeuta para entender como funciona a sessão individual online de Constelação Familiar Sistêmica antes de decidir se agendo.'},
+  roda:{label:'Conversar sobre a Roda da Vida',text:'Olá! Conheci a Roda da Vida do Essenes e gostaria de conversar com o terapeuta sobre o exercício e o atendimento individual online.'}
  };
  const name=form.querySelector('[name="primeiro_nome"]'),period=form.querySelector('[name="periodo"]');
  const preview=form.querySelector('[data-message-preview]'),link=form.querySelector('[data-contact-link]'),status=form.querySelector('[data-copy-status]');
