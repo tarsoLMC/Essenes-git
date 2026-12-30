@@ -70,7 +70,7 @@ function start(){
  group.rotation.y=-.32;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),pause=host.querySelector('.es-motion'),reset=host.querySelector('.es-reset');
  let playing=!reduced.matches,drag=false,target=group.rotation.y,rotation=target,py=0,px=0,touch=false,offset=0,visible=true,last=0,raf=0,elapsed=0,frames=0;
- function state(){pause.textContent=playing?'Pausar movimento':'Retomar movimento';pause.setAttribute('aria-pressed',String(!playing));host.dataset.motion=playing?'running':'paused'}
+ function state(){if(pause){pause.textContent=playing?'Pausar movimento':'Retomar movimento';pause.setAttribute('aria-pressed',String(!playing))}host.dataset.motion=playing?'running':'paused'}
  state();
  function schedule(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame)}
  function frame(time){
@@ -82,8 +82,8 @@ function start(){
   renderer.render(scene,camera);if(++frames===21)host.dataset.frame='21';
   if(visible&&!document.hidden&&(playing||drag||Math.abs(target-rotation)>.001))schedule()
  }
- pause.addEventListener('click',()=>{playing=!playing;last=0;state();schedule()});
- reset.addEventListener('click',()=>{target=-.32;schedule()});
+ pause?.addEventListener('click',()=>{playing=!playing;last=0;state();schedule()});
+ reset?.addEventListener('click',()=>{target=-.32;schedule()});
  canvas.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;drag=true;touch=e.pointerType==='touch';if(!touch)canvas.setPointerCapture(e.pointerId);host.classList.add('dragging');schedule()});
  canvas.addEventListener('pointermove',e=>{
   if(!drag){offset=(e.offsetX/canvas.clientWidth-.5)*2;return}
