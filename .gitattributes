@@ -1,2 +1,3 @@
 # Generated WebGL shaders contain significant formatting inside template strings.
 assets/js/essenes-home-3d-v1.js -whitespace
+assets/js/essenes-home-wood-v1.js -whitespace

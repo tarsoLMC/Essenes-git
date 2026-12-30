@@ -2,7 +2,8 @@
   "private": true,
   "scripts": {
     "build": "node build-assets.cjs",
-    "build:home-3d": "node build-home-3d.cjs"
+    "build:home-3d": "node build-home-3d.cjs",
+    "build:home-wood": "node build-home-wood.cjs"
   },
   "devDependencies": {
     "lightningcss": "1.33.0",
