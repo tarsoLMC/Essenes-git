@@ -1,0 +1,25 @@
+/* Esculturas que substituem as pecas 3D. Layout, cores e letra continuam nos outros arquivos. */
+.palco .obra{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(42,17,54,.2));transform:translateY(var(--y,0px)) perspective(900px) rotateY(var(--gx,0deg)) rotateX(var(--gy,0deg));transition:transform .5s ease-out,scale .9s cubic-bezier(.3,.7,.2,1);animation:flutua 7s ease-in-out infinite}
+@keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.abre:not(.interna) .abre-palco{padding:90px 0 60px 9vw}
+.fecha .abre-palco{padding:80px 2vw 40px 0}
+.conversa-palco{height:460px}
+.antes-palco{height:min(44vh,420px);margin-top:3vh}
+.antes-palco .obra{transform-origin:50% 100%}
+.antes-palco[data-comp=ordem] .obra{scale:1.14;transform-origin:70% 30%}
+.antes-palco[data-comp=equilibrio] .obra{scale:1.08;transform-origin:30% 80%}
+@media(min-width:761px){.tools-palco{display:grid;grid-template-columns:1fr 1.25fr;align-items:center}.tools-palco .obra{min-height:0}}
+.retrato.com-moldura{display:block;position:relative;width:100%;aspect-ratio:1127/1002}
+.retrato.com-moldura>img:not(.moldura){position:absolute;left:29.8%;top:10.2%;width:51.0%;height:78.0%;aspect-ratio:auto;object-fit:cover;object-position:50% 20%;border-radius:12%;z-index:1}
+.retrato.com-moldura>.moldura{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;aspect-ratio:auto;border-radius:0;z-index:2;filter:drop-shadow(0 18px 22px rgba(42,17,54,.2))}
+@media(max-width:760px){
+.abre:not(.interna) .abre-palco,.fecha .abre-palco{padding:0}
+.conversa-palco{height:250px}
+.antes-palco{height:260px;margin-top:0}
+.sessao-palco{height:270px}
+.so-cel[data-comp=roda]{height:260px}
+.so-cel[data-comp=mapa]{height:240px}
+.retrato.com-moldura{margin:0 0 30px}
+}
+@media(prefers-reduced-motion:reduce){.palco .obra{animation:none;transition:none;transform:none}}
+@media(min-width:761px){.abre.interna .abre-palco{padding-left:2vw}}
