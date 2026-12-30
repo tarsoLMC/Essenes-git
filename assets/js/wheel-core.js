@@ -60,7 +60,7 @@
    const upright=((rotation+360)%360>90&&(rotation+360)%360<270)?rotation+180:rotation;
    // A white under-stroke protects readability where the background is colored.
    words.forEach((word,j)=>{
-    const radial=r+(words.length===1?48:38+j*22);
+    const radial=r+(words.length===1?48:38+(upright===rotation?words.length-1-j:j)*22);
     const [x,y]=point(radial,mid).split(' ');
     shapes+=`<text x="${x}" y="${y}" transform="rotate(${upright.toFixed(2)} ${x} ${y})" dominant-baseline="middle" text-anchor="middle" font-size="13.6" font-weight="900" letter-spacing="-.1" fill="${group.color}">${escape(word)}</text>`;
    });
