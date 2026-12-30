@@ -5,6 +5,8 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^$ home.php [L]
+RewriteRule ^mcp$ mcp.php [L]
 RewriteRule ^tools(?:/|$) - [F,L,NC]
 
 # A home canônica é /. Redireciona apenas requisições explícitas a /index.html.
@@ -67,7 +69,8 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
 # Documentação de manutenção não integra a navegação pública.
-<FilesMatch "(?:\.md$|^00_INSTALAR_ESSENES\.txt$)">
+AddType text/markdown .md
+<FilesMatch "^(?!inicio\.md$)(?:.*\.md|00_INSTALAR_ESSENES\.txt)$">
 <IfModule mod_authz_core.c>
 Require all denied
 </IfModule>

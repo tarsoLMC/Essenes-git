@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-train=no
 
 # Painel, contagens internas e a página de erro não entram na busca.
 Disallow: /metricas-

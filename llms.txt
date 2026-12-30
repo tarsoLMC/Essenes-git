@@ -1,0 +1,19 @@
+# Essenes
+
+> Atendimento individual de Constelação Familiar Sistêmica por videochamada, com Alexandre Eduardo Mesquita Pereira, a partir de Brasília (DF). Valor e horários sob consulta.
+
+## Atendimento
+
+- [Página inicial em Markdown](https://essenes.com.br/inicio.md): resumo do atendimento, contato e perguntas frequentes.
+- [Sobre a Essenes](https://essenes.com.br/sobre.html): conheça o trabalho e a formação do facilitador.
+- [Constelação Familiar online](https://essenes.com.br/constelacao-familiar-online.html): como funciona o atendimento.
+- [Contato](https://essenes.com.br/contato.html): canais oficiais para tirar dúvidas e consultar valores e horários.
+- [Termos de uso](https://essenes.com.br/termos.html): condições do site e do atendimento.
+- [Política de privacidade](https://essenes.com.br/privacidade.html): como o site trata os dados.
+
+## Recursos
+
+- [Roda da Vida](https://essenes.com.br/roda-da-vida.html): reflexão sobre áreas da vida.
+- [Sistema Familiar](https://essenes.com.br/sistema-familiar.html): organização visual dos vínculos familiares.
+- [Conteúdos](https://essenes.com.br/conteudos.html): artigos sobre Constelação Familiar.
+- [MCP Server Card](https://essenes.com.br/.well-known/mcp/server-card.json): descoberta da ferramenta de consulta pública.

@@ -1,0 +1,17 @@
+{
+  "name": "essenes",
+  "version": "1.0.0",
+  "description": "Consulta de informações públicas da Essenes.",
+  "endpoint": "https://essenes.com.br/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://essenes.com.br/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  }
+}
