@@ -15,7 +15,8 @@ function write(type,key,bytes){const hash=crypto.createHash('sha256').update(byt
   // Update managed bundles without dropping page-specific tools, the dock or extra styles.
   html=html.replace(/href="\/assets\/css\/essenes-(?:site|wheel|home|contact)\.[a-f0-9]{12}\.css"/g,'href="'+css[key]+'"');
   html=html.replace(/src="\/assets\/js\/essenes-(?:site|wheel|contact)\.[a-f0-9]{12}\.js"/g,'src="'+js[scriptKey]+'"');
-  if(file==='index.html'){
+  // Only refresh an existing intro. The current home opens directly on its content.
+  if(file==='index.html' && html.includes('<!-- ESSENES_INTRO_START -->')){
    const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
    const letters=text=>[...text].map((letter,i)=>'<span class="es-letter" style="--es-order:'+i+'">'+escape(letter)+'</span>').join('');
    let intro=fs.readFileSync(path.join(__dirname,'home-intro.html'),'utf8');
